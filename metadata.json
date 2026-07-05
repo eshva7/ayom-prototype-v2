@@ -1,0 +1,6 @@
+{
+  "name": "Vyom AI",
+  "description": "The premium computation layer for luxury fashion and high-end artificial intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
