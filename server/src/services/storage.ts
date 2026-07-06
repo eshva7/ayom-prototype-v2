@@ -55,7 +55,14 @@ export class StorageService {
     const filePath = path.join(config.storage.localDir, fileName);
     fs.writeFileSync(filePath, buffer);
     logger.debug(`File saved locally: ${filePath}`);
-    // Return relative url path which will be served statically by Express
+    
+    // In production, return the absolute URL pointing to the deployed backend server
+    const baseHost = process.env.API_BASE_URL || process.env.RENDER_EXTERNAL_URL || '';
+    if (baseHost) {
+      return `${baseHost.replace(/\/$/, '')}/uploads/${fileName}`;
+    }
+    
+    // Fallback to relative URL path in local development
     return `/uploads/${fileName}`;
   }
 

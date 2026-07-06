@@ -1,6 +1,7 @@
 // API Client utility for fetching backend integrations
 
-const API_BASE = '/api/v1';
+const baseEnvUrl = (import.meta as any).env?.VITE_API_BASE_URL || '';
+const API_BASE = baseEnvUrl ? `${baseEnvUrl.replace(/\/$/, '')}/api/v1` : '/api/v1';
 
 export function getToken(): string | null {
   return localStorage.getItem('vyom_token');
